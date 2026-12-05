@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import FrontMasthead from "@/components/masthead/FrontMasthead";
 import GridThumbnail from "@/components/GridThumbnail";
+import DailyFact from "@/components/DailyFact";
 import { NewTag, PuzzleDetails } from "@/components/PuzzleDetails";
 import { getPuzzlesByDate } from "@/lib/crossword/puzzles";
 import { loadGridShape } from "@/lib/crossword/thumbnail";
@@ -71,6 +72,8 @@ export default function FrontPage() {
               <Link href={lead.href}>Read the guide</Link>
             </p>
           </section>
+
+          <DailyFact />
 
           <section>
             <h2 className="section-head">Santa&rsquo;s Workshop</h2>
