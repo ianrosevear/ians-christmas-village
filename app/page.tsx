@@ -4,15 +4,17 @@ import FrontMasthead from "@/components/masthead/FrontMasthead";
 import GridThumbnail from "@/components/GridThumbnail";
 import DailyFact from "@/components/DailyFact";
 import { NewTag, PuzzleDetails } from "@/components/PuzzleDetails";
-import { getPuzzlesByDate } from "@/lib/crossword/puzzles";
+import { getPuzzleBySlug } from "@/lib/crossword/puzzles";
 import { loadGridShape } from "@/lib/crossword/thumbnail";
 import { posts } from "@/lib/writing";
 import { Def, Fod, Ind } from "@/lib/crossword/annotations";
 import { inside } from "@/lib/sections";
 
 export default function FrontPage() {
-  const puzzles = getPuzzlesByDate()
-    .slice(0, 4)
+  const featured = ["vive-le-vent", "yule-jewel", "little-ice-age", "solid-start", "beginner-cryptic"];
+  const puzzles = featured
+    .map((slug) => getPuzzleBySlug(slug))
+    .filter((p) => p !== undefined)
     .map((p) => ({ ...p, shape: loadGridShape(p.file) }));
   const lead = posts[0];
 
@@ -79,7 +81,7 @@ export default function FrontPage() {
             <h2 className="section-head">Santa&rsquo;s Workshop</h2>
             <p className="text-[18px] leading-normal">Want to make your own crossword? Here&rsquo;s a list of helpful tools.</p>
             <p className="mt-4 text-[17px]">
-              <Link href="/crossword/workshop">See the list</Link>
+              <Link href="/crossword/workshop">Visit the workshop</Link>
             </p>
           </section>
         </aside>

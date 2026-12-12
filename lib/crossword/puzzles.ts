@@ -62,6 +62,16 @@ const puzzles: PuzzleInfo[] = [
     level: "Moderate",
     published: "2026-08",
     mixedCryptic: true,
+  },
+  {
+    slug: "vive-le-vent",
+    title: "Vive le Vent",
+    file: "Vive le Vent.ipuz",
+    description: "A regular crossword puzzle",
+    type: "standard",
+    kind: "Standard",
+    level: "Tough",
+    published: "2026-12",
     isNew: true,
   },
 ];

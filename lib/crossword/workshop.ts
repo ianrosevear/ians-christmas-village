@@ -30,6 +30,11 @@ export const workshop: ToolGroup[] = [
         url: "https://crosswordtracker.com/",
         label: "Crossword Tracker",
       },
+      {
+        note: "Another place to look up clues for a word.",
+        url: "https://www.wordplays.com/crossword-clues",
+        label: "Wordplays",
+      },
       { 
         note: "Upload a puzzle for easy sharing.", 
         url: "https://crosshare.org/upload", 
