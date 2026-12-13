@@ -70,7 +70,7 @@ const puzzles: PuzzleInfo[] = [
     description: "A regular crossword puzzle",
     type: "standard",
     kind: "Standard",
-    level: "Tough",
+    level: "Moderate",
     published: "2026-12",
     isNew: true,
   },
