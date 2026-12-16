@@ -85,8 +85,8 @@ export function handleLetterInput(
         }
       }
 
-      // End of word (or no empty cells left) — auto-jump to the next clue
-      return handleTab(puzzle, { ...state, entries: newEntries }, false);
+      // End of word (or no empty cells after this one) — go to an earlier gap in this word, else the next incomplete clue
+      return jumpToNextIncomplete(puzzle, { ...state, entries: newEntries });
     }
   }
 
@@ -210,6 +210,25 @@ export function handleTab(
     cursor: { row: nr, col: nc },
     direction: targetClue.direction,
   };
+}
+
+/** Move to the first empty cell of the current clue, else of the next clue (in Tab order) with one; falls back to plain Tab when the grid is full. */
+function jumpToNextIncomplete(puzzle: CrosswordPuzzle, state: CrosswordState): CrosswordState {
+  const { all } = allCluesSorted(puzzle);
+  const currentClue = getActiveClue(puzzle, state.cursor.row, state.cursor.col, state.direction);
+  const currentIdx = currentClue ? all.indexOf(currentClue) : -1;
+
+  // Check the current clue first (for earlier gaps), then every clue after it, wrapping around
+  for (let i = 0; i < all.length; i++) {
+    const clue = all[(currentIdx + i + all.length) % all.length];
+    const firstEmpty = clue.cells.find(([r, c]) => !state.entries[r][c]);
+    if (firstEmpty) {
+      const [nr, nc] = firstEmpty;
+      return { ...state, cursor: { row: nr, col: nc }, direction: clue.direction };
+    }
+  }
+
+  return handleTab(puzzle, state, false);
 }
 
 // ---------- Clue click ----------
