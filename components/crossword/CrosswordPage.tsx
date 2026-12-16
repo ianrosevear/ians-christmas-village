@@ -85,6 +85,17 @@ export default function CrosswordPage({ puzzle, info, annotations }: CrosswordPa
   const openCells = puzzle.grid.flat().filter((cell) => !cell.blocked);
   const solved = openCells.every((cell) => state.entries[cell.row][cell.col] === cell.solution);
 
+  const filled = openCells.every((cell) => state.entries[cell.row][cell.col] !== "");
+
+  // "Not quite" notice: shows whenever the grid becomes full but wrong; dismissing it lasts until the grid is full again.
+  const [notQuiteDismissed, setNotQuiteDismissed] = useState(false);
+  const [prevFilled, setPrevFilled] = useState(filled);
+  if (filled !== prevFilled) {
+    setPrevFilled(filled);
+    setNotQuiteDismissed(false);
+  }
+  const showNotQuite = filled && !solved && !notQuiteDismissed;
+
   useEffect(() => {
     saveProgress(info.slug, state, solved);
   }, [info.slug, state, solved]);
@@ -316,6 +327,34 @@ export default function CrosswordPage({ puzzle, info, annotations }: CrosswordPa
             </button>
             <button type="button" className="sc min-h-11 text-[var(--ink-soft)]" onClick={() => setConfirming(null)}>
               Cancel
+            </button>
+          </span>
+        </div>
+      )}
+
+      {showNotQuite && !confirming && (
+        <div role="alert" className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-1 border-y border-[var(--rule)] py-2 text-[18px]">
+          <span>The grid is full, but something isn&rsquo;t right yet.</span>
+          <span className="flex gap-5">
+            <button
+              type="button"
+              className="sc min-h-11 font-bold text-[var(--accent)]"
+              onClick={() => {
+                onCheck("puzzle");
+                setNotQuiteDismissed(true);
+              }}
+            >
+              Check puzzle
+            </button>
+            <button
+              type="button"
+              className="sc min-h-11 text-[var(--ink-soft)]"
+              onClick={() => {
+                setNotQuiteDismissed(true);
+                focusGrid();
+              }}
+            >
+              Keep trying
             </button>
           </span>
         </div>
